@@ -20,7 +20,7 @@ from qa_assistant.retrieve import STRONG_MATCH_THRESHOLD, ScoredSection
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2026-10-21"
-DEFAULT_MODEL = "claude-sonnet-4-5"
+DEFAULT_MODEL = "claude-sonnet-5-5"
 UNCOVERED_ANSWER = "The policy library does not cover this question."
 
 SYSTEM_PROMPT = (

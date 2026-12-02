@@ -6,6 +6,7 @@ import pytest
 
 from qa_assistant.cli import needs_review
 from qa_assistant.draft import (
+    DEFAULT_MODEL,
     UNCOVERED_ANSWER,
     draft_answer,
     draft_from_model_text,
@@ -135,14 +136,15 @@ def test_live_call_sends_the_env_key_and_does_not_log_it(monkeypatch):
     draft = draft_answer(
         "Where are encryption keys stored?",
         [_section()],
-        model="claude-sonnet-4-5",
+        model=DEFAULT_MODEL,
         mock=False,
     )
     assert captured["url"] == "https://api.anthropic.com/v1/messages"
     assert captured["headers"]["authorization"] == f"Bearer {secret}"
     assert secret not in captured["body"]
     body = json.loads(captured["body"])
-    assert body["model"] == "claude-sonnet-4-5"
+    assert DEFAULT_MODEL == "claude-sonnet-5-5"
+    assert body["model"] == "claude-sonnet-5-5"
     assert "Do not guess" in body["system"]
     assert draft.confidence == "medium"
     assert secret not in draft.answer

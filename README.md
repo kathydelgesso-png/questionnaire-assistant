@@ -31,7 +31,7 @@ python -m qa_assistant answer \
   --out out/answers.csv
 ```
 
-The default model is `claude-sonnet-4-5`. Pass `--model` with an id your account can call if the API rejects that default.
+The default model is `claude-sonnet-5-5`. Pass `--model` to use another id.
 
 `out/` and `.env` are listed in `.gitignore`.
 
@@ -72,7 +72,34 @@ The model only drafts. It sees the retrieved sections, not the rest of the libra
 
 ## Demo (real run)
 
-TODO: real run output to be added
+```bash
+python -m qa_assistant answer --questionnaire samples/questionnaire.csv --policies policies/ --out out/answers.csv --model claude-sonnet-5-5
+```
+
+```text
+Total questions: 13
+Need review: 3
+```
+
+| id | confidence | needs_review | citations |
+| --- | --- | --- | --- |
+| AC-1 | high | false | access-control.md: Multi-factor authentication |
+| AC-2 | high | false | access-control.md: Account provisioning; access-control.md: Offboarding |
+| AC-3 | high | false | access-control.md: Access reviews |
+| ENC-1 | high | false | encryption.md: Data in transit; encryption.md: Data at rest |
+| ENC-2 | high | false | encryption.md: Key management |
+| IR-1 | medium | true | incident-response.md: Detection and reporting |
+| IR-2 | high | false | incident-response.md: Customer notification |
+| VEN-1 | high | false | vendor-management.md: Due diligence |
+| VEN-2 | high | false | vendor-management.md: Contract requirements |
+| BKP-1 | high | false | backup-and-recovery.md: Backup schedule; backup-and-recovery.md: Retention |
+| BKP-2 | high | false | backup-and-recovery.md: Recovery testing |
+| GAP-1 | low | true | |
+| GAP-2 | low | true | |
+
+Both deliberately uncovered questions (GAP-1, GAP-2) were flagged low confidence with no citation, and IR-1 was flagged medium because the answer covers detection and reporting but not the full response steps.
+
+Full output: [samples/demo-output-2026-12-02.csv](samples/demo-output-2026-12-02.csv)
 
 ## Tests
 

@@ -151,7 +151,7 @@ def test_live_mode_skips_the_model_when_nothing_matches(tmp_path, monkeypatch, c
         raw = request.data.decode("utf-8")
         body = json.loads(raw)
         assert secret not in raw
-        assert body["model"] == "claude-sonnet-4-5"
+        assert body["model"] == "claude-sonnet-5-5"
         assert "Policy excerpts:" in body["messages"][0]["content"]
         answer = {
             "answer": "Drafted only from the excerpts.",
@@ -176,8 +176,6 @@ def test_live_mode_skips_the_model_when_nothing_matches(tmp_path, monkeypatch, c
             str(POLICIES),
             "--out",
             str(out),
-            "--model",
-            "claude-sonnet-4-5",
         ]
     )
     captured = capsys.readouterr()
