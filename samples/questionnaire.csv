@@ -1,0 +1,14 @@
+id,question
+AC-1,Do employees need multi-factor authentication to access production systems?
+AC-2,"How are employee accounts provisioned, and when are accounts disabled during offboarding?"
+AC-3,How often do system owners review who has access?
+ENC-1,Is customer data encrypted in transit and at rest?
+ENC-2,"Where are encryption keys stored, and when are encryption keys rotated?"
+IR-1,How do you detect and respond to a security incident?
+IR-2,When do you notify customers after a confirmed incident exposed customer data?
+VEN-1,How do you review a vendor before customer data is shared?
+VEN-2,What security requirements go into a vendor contract?
+BKP-1,"How often are production database backups taken, and how long are backups retained?"
+BKP-2,How do you test that a backup can be restored?
+GAP-1,Do you hold a current SOC 2 Type II or ISO 27001 certification?
+GAP-2,Do you run a public bug bounty program for external researchers?
